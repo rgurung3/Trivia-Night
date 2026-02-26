@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Ballahaulics Trivia</h1>
+<div class="box">
+    <form action="{{ url_for('main.host') }}" method="POST">
+        <button type="submit">Host New Game</button>
+    </form>
+    <hr>
+    <form action="{{ url_for('main.join') }}" method="POST">
+        <input type="text" name="room_code" placeholder="4-Digit Code" required>
+        <input type="text" name="team_name" placeholder="Team Name" required>
+        <button type="submit">Join Game</button>
+    </form>
+</div>
+{% endblock %}

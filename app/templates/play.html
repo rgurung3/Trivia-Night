@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="game-container">
+        <h2>Trivia in Progress!</h2>
+        <div class="question-box">
+            <h3>{{ question.question }}</h3>
+            
+            <form action="#" method="POST">
+                {% for option in question.options %}
+                    <div class="option">
+                        <input type="radio" name="answer" value="{{ option }}" id="opt{{ loop.index }}">
+                        <label for="opt{{ loop.index }}">{{ option }}</label>
+                    </div>
+                {% endfor %}
+                <br>
+                <button type="submit">Submit Answer</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

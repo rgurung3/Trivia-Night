@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Room Code: {{ room_code }}</h2>
+    
+    <h3>Teams Joined:</h3>
+    <ul>
+        {% for team in teams %}
+            <li>{{ team }}</li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+
+    {% if is_host %}
+        <div class="host-section">
+            <p><strong>Host Controls:</strong></p>
+            <form action="{{ url_for('main.start_game') }}" method="POST">
+                <button type="submit" style="padding: 15px; background: green; color: white; cursor: pointer;">
+                    START THE TRIVIA NIGHT
+                </button>
+            </form>
+        </div>
+    {% else %}
+        <p><i>Waiting for the host to start the game...</i></p>
+    {% endif %}
+{% endblock %}

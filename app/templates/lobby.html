@@ -24,3 +24,17 @@
         <p><i>Waiting for the host to start the game...</i></p>
     {% endif %}
 {% endblock %}
+
+<script>
+    // Check every 2 seconds if the game has started
+    setInterval(function() {
+        fetch('/check_status/{{ room_code }}')
+            .then(response => response.json())
+            .then(data => {
+                if (data.started) {
+                    window.location.href = "{{ url_for('main.play') }}";
+                }
+            });
+    }, 2000);
+</script>
+

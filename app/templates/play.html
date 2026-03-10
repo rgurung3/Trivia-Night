@@ -5,15 +5,25 @@
         <div class="question-box">
             <h3>{{ question.question }}</h3>
             
-            <form action="#" method="POST">
+            <form action="{{ url_for('main.submit_answer') }}" method="POST">
                 {% for option in question.options %}
                     <div class="option">
-                        <input type="radio" name="answer" value="{{ option }}" id="opt{{ loop.index }}">
+                        <input type="radio" name="answer" value="{{ option }}" id="opt{{ loop.index }}" required>
                         <label for="opt{{ loop.index }}">{{ option }}</label>
                     </div>
                 {% endfor %}
-                <br>
-                <button type="submit">Submit Answer</button>
+
+                <hr>
+                <h4>Choose Your Wager (Hudson Rules: 1, 3, or 5):</h4>
+                <div class="wager-buttons">
+                    {% for val in [1, 3, 5] %}
+                        {% if val not in used_points %}
+                            <button type="submit" name="wager" value="{{ val }}">Bet {{ val }}</button>
+                        {% else %}
+                            <button type="button" disabled style="background: #ccc;">{{ val }} (Used)</button>
+                        {% endif %}
+                    {% endfor %}
+                </div>
             </form>
         </div>
     </div>

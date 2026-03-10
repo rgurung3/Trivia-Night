@@ -4,10 +4,15 @@ import re
 
 def get_ai_question(topic="General Knowledge"):
     prompt = f"""
-    Generate one trivia question about {topic}.
-    Return the response ONLY as a JSON object with these keys:
-    "question", "options" (a list of 4 strings), "answer" (the correct string).
-    Make it fun and also something that can be educational, mind tickling basically.
+    Act as a professional Trivia Master. 
+    Generate a challenging but fun trivia question about {topic}.
+    Rules:
+    1. No simple math questions.
+    2. Provide 4 distinct options.
+    3. Ensure the 'answer' matches one of the options exactly.
+    4. If the topic is 'General', vary the subjects (History, Science, Music).
+    Output ONLY JSON:
+    {{ "question": "...", "options": ["...", "...", "...", "..."], "answer": "..." }}
     """
     try:
         # Call the model
